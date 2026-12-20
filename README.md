@@ -4,6 +4,5 @@ Desarrollo del inicio del curso [Full Stack Open](https://fullstackopen.com/en/)
 
 ## Estructura
 
-- `part0/` – Fundamentos de aplicaciones web
 - `part1/` – Introducción a React
 - `part2/` – Comunicación con el servidor
