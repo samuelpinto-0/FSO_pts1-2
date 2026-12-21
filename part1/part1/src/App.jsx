@@ -1,44 +1,95 @@
-const Course = (props) => {
+import { useState } from 'react'
+
+const Button = ({onClick,text}) => (
+  <button onClick={onClick}>
+    {text}
+  </button>
+)
+
+const average = (good,bad,total) => { return (good+(bad*-1))/total }
+
+const positive = (good, total) => {return good/total}
+
+const StatisticsLine = ({text, value}) => {
   return (
-    <h1>{props.course}</h1>
-  )
-}
-const Parts = (props) => {
-  return (
-    <p>{props.part} {props.exercises}</p>
+    <tr>
+    <td> {text} </td>
+    <td> {value} </td>
+    </tr>
   )
 }
 
-const Content = (props) => {
-  
+const Statistics = ({good,bad,neutral,total}) => {
+
+  if (total == 0) {
+    return (
+      <div>
+        <h1>Statistics</h1>
+        No feedback given
+      </div>
+    )
+  }
+
   return (
     <div>
-      <Parts part={props.part1.part} exercises={props.part1.exercises}/>
-      <Parts part={props.part2.part} exercises={props.part2.exercises}/>
-      <Parts part={props.part3.part} exercises={props.part3.exercises}/>
+    <h1>Statistics</h1>
+    <div>
+      <table>
+      <StatisticsLine text='good' value={good} ></StatisticsLine>
+      <StatisticsLine text='neutral' value={neutral} ></StatisticsLine>
+      <StatisticsLine text='bad' value={bad} ></StatisticsLine>
+      <StatisticsLine text='all' value={total} ></StatisticsLine>
+      <StatisticsLine text='average' value={average(good,bad,total)} ></StatisticsLine>
+      <StatisticsLine text='positive' value={positive(good,total)} ></StatisticsLine>
+      </table>
+    </div>
     </div>
   )
 }
 
-const Total = (props) => {
-  return (
-    <p>Number of exercises {props.exercises1 + props.exercises2 + props.exercises3}</p>
-  )
-}
-
 const App = () => {
-  const course = 'Half Stack application development'
-  const parts = [
-    {part: 'Fundamentals of React', exercises: 10},
-    {part: 'Using props to pass data', exercises: 7},
-    {part: 'State of a component', exercises: 14}
-  ]  
+  // save clicks of each button to its own state
+  const [good, setGood] = useState(0)
+  const [neutral, setNeutral] = useState(0)
+  const [bad, setBad] = useState(0)
+  const [total, setTotal] = useState(0)
+
+  const addGood = () => {
+    console.log('good before:'+good)
+    const newgood = good+1
+    setGood(newgood)
+    console.log('good after:'+newgood)
+    const newtotal = total+1
+    setTotal(newtotal)
+  }
+
+  const addNeutral = () => {
+    console.log('neutral before:'+neutral)
+    const newneutral = neutral+1
+    setNeutral(newneutral)
+    console.log('neutral after:'+newneutral)
+    const newtotal = total+1
+    setTotal(newtotal)
+  }
+
+  const addBad = () => {
+    console.log('bad before:'+bad)
+    const newbad = bad+1 
+    setBad(newbad)
+    console.log('bad after:'+newbad)
+    const newtotal = total+1
+    setTotal(newtotal)
+  }
+
 
   return (
     <div>
-      <Course course={course}/>
-      <Content part1={parts[0]} part2={parts[1]} part3={parts[2]} />
-      <Total exercises1={parts[0].exercises} exercises2={parts[1].exercises} exercises3={parts[2].exercises}/>  
+      <h1>give feedback</h1>
+      <Button onClick={addGood} text='good' />
+      <Button onClick={addNeutral} text='neutral' />
+      <Button onClick={addBad} text='bad' />
+      
+      <Statistics good={good} neutral={neutral} bad={bad} total={total}/>
     </div>
   )
 }
